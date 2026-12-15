@@ -127,7 +127,7 @@
     } else {
       var out = ['Harvesting <b>' + money(r.harvested) + '</b> takes your 2026 bill from <b>' +
         money2(r.before.totalTax) + '</b> to <b>' + money2(r.after.totalTax) + '</b>.'];
-      if (r.offsetST > 0) out.push('It cancels <b>' + money(r.offsetST) + '</b> of short-term gain that would have been taxed at your ordinary rate, up to ' + pct(r.before.marginalOrdinaryRate, 0) + ' plus surtax.');
+      if (r.offsetST > 0) out.push('It cancels <b>' + money(r.offsetST) + '</b> of short-term gain that would otherwise have been taxed at ordinary rates (' + pct(r.before.marginalOrdinaryRate, 0) + ' at your margin) plus surtax.');
       if (r.offsetLT > 0) out.push('It cancels <b>' + money(r.offsetLT) + '</b> of long-term gain, taxed at your capital-gain rate plus the 3.8% surtax where it applies.');
       if (r.offsetOrdinary > 0) out.push('<b>' + money(r.offsetOrdinary) + '</b> of it is deductible against ordinary income this year — the §1211(b) allowance.');
       if (r.carriedForward > 0) out.push('The remaining <b>' + money(r.carriedForward) + '</b> carries forward to 2027 and later years, with no expiry.');

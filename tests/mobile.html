@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TaxHarvest responsive check</title>
+<style>
+  body { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: #060a09; color: #e9f2ee; margin: 0; padding: 20px; }
+  h1 { font: 600 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0 0 10px; }
+  #verdict { font-size: 18px; font-weight: 700; margin-bottom: 14px; }
+  .pass { color: #35d399; } .fail { color: #ff7168; }
+  .frames { display: flex; gap: 16px; align-items: flex-start; overflow-x: auto; padding-bottom: 20px; }
+  .frame { border: 1px solid #1c2b27; border-radius: 8px; overflow: hidden; background: #0a110f; }
+  .frame h2 { font: 600 11px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 7px 10px; color: #8fa8a1; letter-spacing: .08em; text-transform: uppercase; }
+  iframe { display: block; border: 0; }
+  .report { margin-top: 10px; color: #8fa8a1; }
+</style>
+</head>
+<body>
+<h1>TaxHarvest — 390px / 820px render check</h1>
+<div id="verdict">loading frames…</div>
+<div class="frames">
+  <div class="frame"><h2>390 × 844 — phone</h2><iframe id="f390" src="../" width="390" height="844" title="390px view"></iframe></div>
+  <div class="frame"><h2>820 × 900 — tablet</h2><iframe id="f820" src="../" width="820" height="900" title="820px view"></iframe></div>
+</div>
+<div class="report" id="report"></div>
+<script>
+(function () {
+  var frames = [
+    { id: 'f390', w: 390, h: 844 },
+    { id: 'f820', w: 820, h: 900 }
+  ];
+  var results = [];
+  var pending = frames.length;
+
+  function check(spec) {
+    var el = document.getElementById(spec.id);
+    var doc, win;
+    try {
+      doc = el.contentDocument;
+      win = el.contentWindow;
+    } catch (e) {
+      results.push(spec.id + ': blocked — ' + e.message);
+      return done();
+    }
+    if (!doc || !doc.documentElement) { results.push(spec.id + ': no document'); return done(); }
+
+    var docW = doc.documentElement.scrollWidth;
+    var clientW = doc.documentElement.clientWidth;
+    var overflow = Math.max(0, docW - clientW);
+
+    // any element wider than the viewport is a layout break — unless it sits in a
+    // deliberately scrollable container (the wide tables are overflow-x: auto)
+    var wide = [];
+    var all = doc.querySelectorAll('body *');
+    for (var i = 0; i < all.length; i++) {
+      var r = all[i].getBoundingClientRect();
+      if (r.width <= spec.w + 1 || r.height <= 0) continue;
+      if (getComputedStyle(all[i]).position === 'fixed') continue;
+      var scrolls = false;
+      for (var p = all[i].parentElement; p; p = p.parentElement) {
+        var ox = getComputedStyle(p).overflowX;
+        if (ox === 'auto' || ox === 'scroll') { scrolls = true; break; }
+      }
+      if (!scrolls) wide.push(all[i].tagName.toLowerCase() + '.' + (all[i].className || '').toString().split(' ')[0] + ' @' + Math.round(r.width));
+    }
+
+    var save = doc.getElementById('save-big');
+    var verdict = doc.getElementById('deadline-days');
+    var chart = doc.getElementById('chart');
+    var chartW = chart ? chart.width : 0;
+    results.push({
+      id: spec.id,
+      w: spec.w,
+      overflow: overflow,
+      wide: wide.slice(0, 6),
+      save: save ? save.textContent : '(missing)',
+      deadline: verdict ? verdict.textContent : '(missing)',
+      chart: chartW,
+      okCols: doc.querySelector('#status-field') ? true : false
+    });
+    done();
+  }
+
+  function done() {
+    pending--;
+    if (pending) return;
+    var bad = results.filter(function (r) { return typeof r === 'string' || r.overflow > 1 || r.wide.length || !r.chart; });
+    var el = document.getElementById('verdict');
+    el.className = bad.length ? 'fail' : 'pass';
+    el.textContent = bad.length ? 'RESPONSIVE FAIL' : 'RESPONSIVE OK 390 / 820';
+    document.getElementById('report').textContent = JSON.stringify(results, null, 1);
+    document.title = (bad.length ? 'FAIL' : 'OK') + ' — TaxHarvest 390/820';
+    window.__responsive = { ok: !bad.length, results: results };
+  }
+
+  frames.forEach(function (spec) {
+    var el = document.getElementById(spec.id);
+    var fired = false;
+    function go() { if (fired) return; fired = true; setTimeout(function () { check(spec); }, 700); }
+    el.addEventListener('load', go);
+    setTimeout(go, 2500);
+  });
+})();
+</script>
+</body>
+</html>

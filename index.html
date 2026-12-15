@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 Tax-Loss Harvesting Calculator — Wash-Sale &amp; Tax Savings</title>
+<meta name="description" content="2026 tax-loss harvesting calculator: net short- and long-term gains, see the tax bill before and after, the $3,000 limit, the 3.8% NIIT and your wash-sale safe date.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://looda0608-art.github.io/tax-harvest/">
+<meta name="theme-color" content="#060a09">
+<meta name="author" content="TaxHarvest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TaxHarvest">
+<meta property="og:title" content="2026 Tax-Loss Harvesting Calculator — before and after your tax bill">
+<meta property="og:description" content="Enter your realized gains and the losses you can harvest. See the tax bill before and after, what the $3,000 limit really does, and the first day you can buy back without triggering a wash sale.">
+<meta property="og:url" content="https://looda0608-art.github.io/tax-harvest/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2026 Tax-Loss Harvesting Calculator">
+<meta name="twitter:description" content="Sell the loss, keep the plan: the 2026 tax bill before and after harvesting, plus the exact wash-sale safe date.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23060a09'/%3E%3Cpath d='M16 7 C16 7 24 11 24 18 A8 8 0 0 1 8 18 C8 11 16 7 16 7 Z' stroke='%2335d399' stroke-width='2.2' fill='none' stroke-linejoin='round'/%3E%3Cpath d='M16 12 L16 26' stroke='%2335d399' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=20261216004149">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://looda0608-art.github.io/tax-harvest/#app",
+      "name": "TaxHarvest — 2026 Tax-Loss Harvesting & Wash-Sale Calculator",
+      "url": "https://looda0608-art.github.io/tax-harvest/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Compute the federal tax bill before and after harvesting capital losses for tax year 2026: short-term vs long-term netting, the $3,000 ordinary-income limit, the 0%/15%/20% capital gain bands, the 3.8% net investment income tax, capital loss carryforward and the 30-day wash-sale safe date.",
+      "isAccessibleForFree": true,
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "Short-term and long-term capital gain netting for 2026",
+        "$3,000 ($1,500 MFS) ordinary income offset and unlimited carryforward",
+        "0%, 15% and 20% capital gain bands stacked on ordinary income",
+        "3.8% net investment income tax",
+        "Optional flat state income tax",
+        "30-day wash-sale window with the first safe re-purchase date",
+        "Before and after tax bill comparison"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Web tools", "item": "https://looda0608-art.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Tax-loss harvesting calculator 2026", "item": "https://looda0608-art.github.io/tax-harvest/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much tax does harvesting a capital loss actually save in 2026?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on what the loss offsets. A harvested loss first cancels realized capital gains: a short-term loss taken against a short-term gain saves your ordinary rate (up to 37% plus 3.8% plus state), while a long-term loss taken against a long-term gain saves 15% or 20% plus the 3.8% surtax. Only after your gains are gone can the loss reduce ordinary income, and only up to $3,000 a year ($1,500 if married filing separately). Anything left over carries forward to future years with no expiration."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the wash-sale rule and when can I buy the security back?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Under IRC section 1091 a loss is disallowed if, within 30 days before or 30 days after the sale, you buy the same or a substantially identical security. That is a 61-day window that includes the sale day. The first day you can buy the same security back and keep the loss is the 31st day after the sale: sell on December 10 and you may rebuy on January 10. The disallowed loss is not gone, it is added to the basis of the replacement shares, so it lowers a later gain."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the $3,000 limit cap my whole harvested loss in 2026?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The $3,000 limit ($1,500 for married filing separately) applies only to the part of a net capital loss that you deduct against ordinary income. Against capital gains there is no limit, and any excess loss carries forward indefinitely to future years. So a $40,000 loss with $10,000 of gains offsets the $10,000 of gains, deducts $3,000 more from ordinary income and carries $27,000 forward."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When is harvesting a loss pointless?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Three common cases. If your long-term gain already falls inside the 0% capital gain band, a long-term loss offsets a gain that cost nothing, so the saving is zero. If your income is very low, a $3,000 deduction against ordinary income may be worth little. And if you cannot stay out of the security for 31 days, a wash sale converts the deduction into a basis adjustment you only recover later. The calculator prices the first two for your own numbers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the wash-sale rule apply to my IRA or to my spouse's account?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes on both counts. A purchase of substantially identical shares in a traditional IRA or Roth IRA within the window triggers a wash sale, and because the replacement shares sit in an IRA the disallowed loss does not increase any basis you can use, it is simply lost. Purchases by your spouse are also treated as yours for this rule, and option or contract purchases count too."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I have to sell before December 31 to count the loss in 2026?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The loss belongs to the tax year of the trade date, so a sale executed on December 31, 2026 counts for 2026 even though US equities settle T+1 on January 4, 2027. A sale on January 2, 2027 belongs to 2027. Year-end also stretches the wash-sale window: a loss sold on December 31 cannot be re-bought before January 31."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What counts as substantially identical for a wash sale?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The same security, and in the IRS view enough else that the two positions are effectively the same investment. One share class of a stock versus another, or the same stock bought through an option, can be substantially identical. Two different index funds tracking the same index are a greyer area: many advisers treat different funds on the same index as similar but not identical, which is why the usual harvest pairs a fund with a different fund on a comparable, not identical, index. The determination is factual, so the safe course is a genuinely different fund or a 31-day wait."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does TaxHarvest tell me what to do with my portfolio?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. TaxHarvest is an educational calculator. It computes federal income tax for tax year 2026, the 3.8% net investment income tax and an optional flat state rate. It does not model the alternative minimum tax, itemized deductions, credits, the qualified business income deduction, state-specific capital gain rules, or your own investment plan. Check the numbers against the forms or with a tax professional before you trade."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T49T0RE5WC');
+</script>
+</head>
+<body>
+<a class="skip" href="#inputs">Skip to the inputs</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="./" aria-label="TaxHarvest home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 6 C16 6 24.5 10.5 24.5 18 A8.5 8.5 0 0 1 7.5 18 C7.5 10.5 16 6 16 6 Z"/><path d="M16 12 L16 26"/></svg>
+      <span>TaxHarvest</span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#calculator">Calculator</a>
+      <a href="#wash-sale">Wash sale</a>
+      <a href="#rates-2026">2026 rates</a>
+      <a href="#examples">Examples</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <span class="chip">Tax year 2026</span>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <p class="eyebrow">Tax-loss harvesting · United States · tax year 2026</p>
+    <h1>Tax-loss harvesting calculator for 2026.<br><span>See the bill before and after, and the day you can buy back.</span></h1>
+    <p class="lede">
+      Enter what you have already realized this year and the losses still sitting in your account.
+      TaxHarvest runs the 2026 netting rules, the 0% / 15% / 20% capital-gain bands, the $3,000
+      ordinary-income limit, the 3.8% surtax and the 30-day wash-sale window — then shows the tax
+      bill on both sides of the trade.
+    </p>
+    <div class="hero-actions">
+      <div class="presets" id="presets" role="group" aria-label="Load an example">
+        <button data-preset="index" type="button">Index-fund investor, $150k</button>
+        <button data-preset="tech" type="button">Tech gains + RSUs, $280k</button>
+        <button data-preset="lossOnly" type="button">Losses, no gains</button>
+        <button data-preset="high" type="button">High earner, $520k</button>
+        <button data-preset="low" type="button">0% bracket</button>
+      </div>
+      <span class="deadline" id="deadline"><b id="deadline-days">—</b> days left to realize a 2026 loss</span>
+    </div>
+  </section>
+
+  <section id="calculator" class="wrap layout">
+    <form id="inputs" class="panel controls" autocomplete="off">
+      <h2 class="panel-title">Your 2026 position</h2>
+
+      <fieldset class="seg" id="status-field">
+        <legend>Filing status</legend>
+        <label><input type="radio" name="status" value="single" checked><span>Single</span></label>
+        <label><input type="radio" name="status" value="mfj"><span>Joint</span></label>
+        <label><input type="radio" name="status" value="mfs"><span>Separate</span></label>
+        <label><input type="radio" name="status" value="hoh"><span>Head of household</span></label>
+      </fieldset>
+
+      <div class="field">
+        <label for="ordinary">Ordinary income — wages, business, IRA withdrawals</label>
+        <div class="input-row">
+          <span class="currency">$</span>
+          <input id="ordinary" name="ordinary" type="number" min="0" max="20000000" step="1000" value="150000" inputmode="numeric">
+        </div>
+        <input class="slider" id="ordinary-slider" type="range" min="0" max="800000" step="1000" value="150000" aria-label="Ordinary income slider">
+        <p class="hint" id="ordinary-hint"></p>
+      </div>
+
+      <div class="field">
+        <label for="otherInv">Interest and non-qualified dividends</label>
+        <div class="input-row">
+          <span class="currency">$</span>
+          <input id="otherInv" name="otherInv" type="number" min="0" max="20000000" step="100" value="0" inputmode="numeric">
+        </div>
+        <p class="hint">Ordinary rates, and part of the 3.8% surtax base.</p>
+      </div>
+
+      <div class="field two">
+        <div>
+          <label for="stNet">Short-term gain (+) / loss (−)</label>
+          <div class="input-row">
+            <span class="currency">$</span>
+            <input id="stNet" name="stNet" type="number" step="500" value="0" inputmode="numeric">
+          </div>
+        </div>
+        <div>
+          <label for="ltNet">Long-term gain (+) / loss (−)</label>
+          <div class="input-row">
+            <span class="currency">$</span>
+            <input id="ltNet" name="ltNet" type="number" step="500" value="0" inputmode="numeric">
+          </div>
+        </div>
+      </div>
+      <p class="hint" style="margin-top:-8px">A minus sign is a net loss. Held one year or less is short-term; more than one year is long-term.</p>
+
+      <details class="fold" id="adv-harvest" open>
+        <summary>Losses you can harvest now</summary>
+        <div class="field">
+          <label for="harvestST">Short-term loss to realize</label>
+          <div class="input-row">
+            <span class="currency">$</span>
+            <input id="harvestST" name="harvestST" type="number" min="0" max="20000000" step="500" value="0" inputmode="numeric">
+          </div>
+          <input class="slider loss" id="harvestST-slider" type="range" min="0" max="100000" step="500" value="0" aria-label="Short-term loss to realize slider">
+          <p class="hint">Unrealized loss on positions held one year or less — the loss that offsets ordinary-rate gains.</p>
+        </div>
+        <div class="field">
+          <label for="harvestLT">Long-term loss to realize</label>
+          <div class="input-row">
+            <span class="currency">$</span>
+            <input id="harvestLT" name="harvestLT" type="number" min="0" max="20000000" step="500" value="0" inputmode="numeric">
+          </div>
+          <input class="slider loss" id="harvestLT-slider" type="range" min="0" max="300000" step="500" value="0" aria-label="Long-term loss to realize slider">
+          <p class="hint">Unrealized loss on positions held more than one year.</p>
+        </div>
+        <p class="hint" id="useful-hint"></p>
+      </details>
+
+      <details class="fold" id="adv-state">
+        <summary>State tax</summary>
+        <div class="field">
+          <label for="stateRate">Flat state income tax rate</label>
+          <div class="input-row">
+            <input id="stateRate" name="stateRate" type="number" min="0" max="15" step="0.1" value="0" inputmode="decimal">
+            <span class="suffix">%</span>
+          </div>
+          <p class="hint">Applied to federal taxable income, gains treated as ordinary. Leave at 0 for the nine states with no wage income tax, or enter your state's top rate.</p>
+        </div>
+      </details>
+
+      <p class="privacy">Everything runs in your browser. Nothing you type is sent anywhere; the numbers only leave your device if you copy the link.</p>
+    </form>
+
+    <div class="results">
+      <div class="panel verdict" id="verdict">
+        <div class="verdict-head">
+          <p class="label">Federal tax saved this year by harvesting</p>
+          <p class="big" id="save-big">—</p>
+          <p class="sub" id="save-sub">—</p>
+        </div>
+        <dl class="stats" id="stats">
+          <div><dt>Tax before</dt><dd id="stat-before">—</dd></div>
+          <div><dt>Tax after</dt><dd id="stat-after">—</dd></div>
+          <div><dt>Per $1,000 harvested</dt><dd id="stat-per">—</dd></div>
+          <div><dt>Carries to 2027+</dt><dd id="stat-carry" class="small">—</dd></div>
+        </dl>
+        <div class="compare" id="compare" aria-label="Tax bill before and after"></div>
+        <div class="cmp-legend">
+          <span><i class="sw ord"></i>Ordinary income tax</span>
+          <span><i class="sw cg"></i>Capital gains tax</span>
+          <span><i class="sw niit"></i>3.8% surtax</span>
+          <span><i class="sw state"></i>State</span>
+        </div>
+        <h3 class="panel-title" style="margin-top:20px">Where the harvested loss goes</h3>
+        <div class="breakdown" id="breakdown" aria-label="How the harvested loss is used"></div>
+        <div class="verdict-actions">
+          <button type="button" id="copy-summary" class="primary">Copy summary</button>
+          <button type="button" id="copy-link">Copy link to these numbers</button>
+        </div>
+      </div>
+
+      <div class="panel chart-panel">
+        <div class="chart-head">
+          <div>
+            <h2 class="panel-title">Where the saving stops</h2>
+            <p class="hint tight">Tax saved as you harvest more loss, holding your gains fixed. The line goes flat when the loss no longer pays for itself this year.</p>
+          </div>
+          <div class="ranges" role="group" aria-label="Chart range">
+            <button type="button" data-range="0" class="on">Auto</button>
+            <button type="button" data-range="50000">to $50k</button>
+            <button type="button" data-range="200000">to $200k</button>
+          </div>
+        </div>
+        <div class="chart-box" id="chart-box">
+          <canvas id="chart" role="img" aria-label="Tax saving by amount of loss harvested"></canvas>
+          <div class="tooltip" id="tooltip" hidden></div>
+        </div>
+        <div class="legend">
+          <span><i class="sw curve"></i>Saving this year</span>
+          <span><i class="sw flat"></i>Useful harvest limit</span>
+          <span><i class="sw you"></i>You, today</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="wash-sale" class="wrap section">
+    <div class="section-head">
+      <h2>The 30-day wash-sale clock</h2>
+      <p>
+        A loss you sell is disallowed if you buy the same or a substantially identical security
+        within 30 days <em>before</em> or <em>after</em> the sale — a 61-day window. Set your sale date
+        and the calendar does the rest.
+      </p>
+    </div>
+    <div class="wash-grid">
+      <form class="panel" id="wash-form" autocomplete="off">
+        <h3 class="panel-title">Sale date</h3>
+        <div class="field">
+          <label for="sellDate">Day you sell the loss</label>
+          <input id="sellDate" name="sellDate" type="date" value="2026-12-16" min="2020-01-01" max="2035-12-31">
+        </div>
+        <div class="inline-checks">
+          <label class="mini"><input type="checkbox" id="boughtBefore"> I bought this security in the 30 days before the sale</label>
+        </div>
+        <p class="hint" style="margin-top:10px">Includes purchases in a traditional or Roth IRA, an option or contract to buy the same security, and purchases by your spouse.</p>
+      </form>
+      <div>
+        <div class="dates">
+          <div class="date-card window">
+            <p class="k">Wash-sale window opens</p>
+            <p class="v" id="ws-start">—</p>
+            <p class="d">30 days before the sale</p>
+          </div>
+          <div class="date-card danger">
+            <p class="k">Sale day</p>
+            <p class="v" id="ws-sell">—</p>
+            <p class="d" id="ws-sell-dow">—</p>
+          </div>
+          <div class="date-card safe">
+            <p class="k">First safe re-purchase</p>
+            <p class="v" id="ws-safe">—</p>
+            <p class="d" id="ws-safe-dow">—</p>
+          </div>
+        </div>
+        <p class="wash-note" id="ws-note">
+          Buy back on <b id="ws-safe-inline">—</b> or later and the loss stays deductible.
+        </p>
+        <div class="cards" style="margin-top:16px">
+          <div class="card warn">
+            <h3>Bought in the last 30 days?</h3>
+            <p id="ws-before-text">If you already own replacement shares bought inside the window, the loss is disallowed to the extent of those shares, and added to their basis.</p>
+          </div>
+          <div class="card note">
+            <h3>Year-end run-out</h3>
+            <p id="ws-year-end">A December 31 sale cannot be re-bought before January 31, 2027 — 31 days of market exposure in a different fund or none at all.</p>
+          </div>
+          <div class="card">
+            <h3>Keep the exposure, move the fund</h3>
+            <p>Most harvesters sell one fund and buy a different fund tracking a comparable index on the same day. Different fund, not a substantially identical one — that is the line the rule draws.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rates-2026" class="wrap section">
+    <div class="section-head">
+      <h2>The 2026 numbers this calculator uses</h2>
+      <p>Every figure below is a 2026 statutory or inflation-adjusted amount, from the Revenue Procedure or section of the Code named beside it.</p>
+    </div>
+
+    <h3 class="panel-title">Long-term capital gain and qualified dividend bands — 2026</h3>
+    <div class="table-wrap">
+      <table class="rates">
+        <thead>
+          <tr><th scope="col">Filing status</th><th scope="col">0% up to</th><th scope="col">15% up to</th><th scope="col">20% above</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Single</td><td class="num hi">$49,450</td><td class="num">$545,500</td><td class="num">$545,500+</td></tr>
+          <tr><td>Married filing jointly</td><td class="num hi">$98,900</td><td class="num">$613,700</td><td class="num">$613,700+</td></tr>
+          <tr><td>Married filing separately</td><td class="num hi">$49,450</td><td class="num">$306,850</td><td class="num">$306,850+</td></tr>
+          <tr><td>Head of household</td><td class="num hi">$66,200</td><td class="num">$579,600</td><td class="num">$579,600+</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">Rev. Proc. 2025-32 §4.03. The bands are measured on your <em>total</em> taxable income, so a gain is stacked on top of your ordinary income and the 0% band is only as wide as the room above your other income.</p>
+
+    <h3 class="panel-title" style="margin-top:30px">Ordinary income brackets — 2026</h3>
+    <div class="table-wrap">
+      <table class="rates">
+        <thead>
+          <tr><th scope="col">Rate</th><th scope="col">Single, taxable income over</th><th scope="col">Married filing jointly, over</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>10%</td><td class="num">$0</td><td class="num">$0</td></tr>
+          <tr><td>12%</td><td class="num">$12,400</td><td class="num">$24,800</td></tr>
+          <tr><td>22%</td><td class="num">$50,400</td><td class="num">$100,800</td></tr>
+          <tr><td>24%</td><td class="num">$105,700</td><td class="num">$211,400</td></tr>
+          <tr><td>32%</td><td class="num">$201,775</td><td class="num">$403,550</td></tr>
+          <tr><td>35%</td><td class="num">$256,225</td><td class="num">$512,450</td></tr>
+          <tr><td>37%</td><td class="num">$640,600</td><td class="num">$768,700</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">Rev. Proc. 2025-32 §4.01. A short-term gain is taxed in these brackets, which is why a short-term loss is the more valuable one to harvest.</p>
+
+    <h3 class="panel-title" style="margin-top:30px">Limits that decide how far a harvested loss goes</h3>
+    <div class="table-wrap">
+      <table class="rates">
+        <thead>
+          <tr><th scope="col">Provision</th><th scope="col">2026 amount</th><th scope="col">Source</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Capital loss deducted against ordinary income</td><td class="num hi">$3,000 ($1,500 MFS)</td><td>26 U.S.C. §1211(b)</td></tr>
+          <tr><td>Capital loss carryforward</td><td class="num hi">no limit, no expiry</td><td>26 U.S.C. §1212(b)</td></tr>
+          <tr><td>Net investment income tax</td><td class="num hi">3.8%</td><td>26 U.S.C. §1411</td></tr>
+          <tr><td>Surtax threshold — single / head of household</td><td class="num">$200,000 MAGI</td><td>§1411(b)</td></tr>
+          <tr><td>Surtax threshold — joint / separate</td><td class="num">$250,000 / $125,000</td><td>§1411(b)</td></tr>
+          <tr><td>Wash-sale window</td><td class="num">30 days before to 30 after</td><td>26 U.S.C. §1091(a)</td></tr>
+          <tr><td>Standard deduction — single / joint / separate / head</td><td class="num">$16,100 / $32,200 / $16,100 / $24,150</td><td>Rev. Proc. 2025-32 §4.14</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="examples" class="wrap section">
+    <div class="section-head">
+      <h2>Four harvests, four different answers</h2>
+      <p>Same 2026 law, four positions. Each number below is what the calculator returns for that position, to the dollar.</p>
+    </div>
+    <div class="examples">
+      <div class="example">
+        <h3>Offset a short-term gain</h3>
+        <p class="setup">Single · ordinary income $120,000<br>realized short-term gain $8,000<br>short-term loss harvested $8,000</p>
+        <p class="answer">$1,884 <small>saved</small></p>
+        <p class="why">The gain sits in the 22% and 24% brackets, so the loss is worth 23.6 cents on the dollar — no surtax, because AGI stays under $200,000.</p>
+      </div>
+      <div class="example">
+        <h3>Offset a long-term gain above the surtax line</h3>
+        <p class="setup">Single · ordinary income $210,000<br>realized long-term gain $40,000<br>long-term loss harvested $40,000</p>
+        <p class="answer">$7,520 <small>saved</small></p>
+        <p class="why">15% capital gain rate plus 3.8% net investment income tax: 18.8% of $40,000. The same loss against a short-term gain would have been worth more.</p>
+      </div>
+      <div class="example">
+        <h3>No gains at all</h3>
+        <p class="setup">Single · ordinary income $85,000<br>no realized gains<br>long-term loss harvested $25,000</p>
+        <p class="answer">$660 <small>saved now</small></p>
+        <p class="why">Only $3,000 of the loss is deductible this year, at a 22% marginal rate. The other $22,000 carries forward with no expiry — the tool shows it in the “carries to 2027” figure.</p>
+      </div>
+      <div class="example">
+        <h3>Gains already in the 0% band</h3>
+        <p class="setup">Single · ordinary income $30,000<br>realized long-term gain $10,000<br>long-term loss harvested $10,000</p>
+        <p class="answer">$0 <small>saved</small></p>
+        <p class="why">Taxable income stays under $49,450, so the long-term gain was already taxed at 0%. Harvesting it buys nothing — and it resets a basis and a holding period for no reason.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="checklist" class="wrap section">
+    <div class="section-head">
+      <h2>Before you press sell</h2>
+      <p>Five things that decide whether a harvest shows up as money saved or as a footnote on next year's return.</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <h3>1 · Match the character</h3>
+        <p>Short-term losses are worth the most because they cancel gains taxed at up to 37%. Spend them on short-term gains first, then long-term, then the $3,000 ordinary deduction.</p>
+      </div>
+      <div class="card">
+        <h3>2 · Count your recent purchases</h3>
+        <p>The window runs backwards too. A purchase 12 days before the sale is inside the 61-day window and disallows the loss on the replaced shares.</p>
+      </div>
+      <div class="card">
+        <h3>3 · Check the accounts you forgot</h3>
+        <p>A rebuy in your IRA or Roth IRA does not just defer the loss — it destroys it, because the disallowed amount has no basis outside the IRA to attach to.</p>
+      </div>
+      <div class="card">
+        <h3>4 · Do not let the tail wag the portfolio</h3>
+        <p>Harvesting should not change what you own for more than 31 days. A different fund on a comparable index keeps your exposure while freeing the loss.</p>
+      </div>
+      <div class="card note">
+        <h3>5 · Do not harvest what you already got for free</h3>
+        <p>If the gain is in the 0% band, the loss has nothing to cancel. The calculator says $0 when that happens, and it is telling you the truth.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="wrap section">
+    <div class="section-head">
+      <h2>Tax-loss harvesting questions</h2>
+      <p>The rules behind the numbers, in the order people ask them.</p>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>How much tax does harvesting a capital loss actually save in 2026?</summary>
+        <p>It depends on what the loss offsets. A harvested loss first cancels realized capital gains: a short-term loss taken against a short-term gain saves your ordinary rate (up to 37% plus 3.8% plus state), while a long-term loss taken against a long-term gain saves 15% or 20% plus the 3.8% surtax. Only after your gains are gone can the loss reduce ordinary income, and only up to $3,000 a year ($1,500 if married filing separately). Anything left over carries forward with no expiration.</p>
+      </details>
+      <details>
+        <summary>What is the wash-sale rule and when can I buy the security back?</summary>
+        <p>Under IRC §1091 a loss is disallowed if, within 30 days before or 30 days after the sale, you buy the same or a substantially identical security. That is a 61-day window that includes the sale day. The first day you can buy the same security back and keep the loss is the 31st day after the sale: sell on December 10 and you may rebuy on January 10. The disallowed loss is not gone — it is added to the basis of the replacement shares, so it lowers a later gain.</p>
+      </details>
+      <details>
+        <summary>Does the $3,000 limit cap my whole harvested loss in 2026?</summary>
+        <p>No. The $3,000 limit ($1,500 for married filing separately) applies only to the part of a net capital loss that you deduct against ordinary income. Against capital gains there is no limit, and any excess loss carries forward indefinitely. So a $40,000 loss with $10,000 of gains offsets the $10,000 of gains, deducts $3,000 more from ordinary income and carries $27,000 forward.</p>
+      </details>
+      <details>
+        <summary>When is harvesting a loss pointless?</summary>
+        <p>Three common cases. If your long-term gain already falls inside the 0% capital gain band, a long-term loss offsets a gain that cost nothing, so the saving is zero. If your income is very low, a $3,000 deduction against ordinary income may be worth little. And if you cannot stay out of the security for 31 days, a wash sale converts the deduction into a basis adjustment you only recover later. The calculator prices the first two for your own numbers.</p>
+      </details>
+      <details>
+        <summary>Does the wash-sale rule apply to my IRA or to my spouse's account?</summary>
+        <p>Yes on both counts. A purchase of substantially identical shares in a traditional IRA or Roth IRA within the window triggers a wash sale, and because the replacement shares sit in an IRA the disallowed loss does not increase any basis you can use — it is simply lost. Purchases by your spouse are also treated as yours for this rule, and option or contract purchases count too.</p>
+      </details>
+      <details>
+        <summary>Do I have to sell before December 31 to count the loss in 2026?</summary>
+        <p>Yes. The loss belongs to the tax year of the trade date, so a sale executed on December 31, 2026 counts for 2026 even though US equities settle T+1 in January 2027. A sale on January 2, 2027 belongs to 2027. Year-end also stretches the wash-sale window: a loss sold on December 31 cannot be re-bought before January 31.</p>
+      </details>
+      <details>
+        <summary>What counts as substantially identical for a wash sale?</summary>
+        <p>The same security, and in the IRS view enough else that the two positions are effectively the same investment. One share class of a stock versus another, or the same stock bought through an option, can be substantially identical. Two different index funds on the same index are a greyer area: many advisers treat different funds on the same index as similar but not identical, which is why the usual harvest pairs a fund with a different fund on a comparable, not identical, index. The determination is factual, so the safe course is a genuinely different fund or a 31-day wait.</p>
+      </details>
+      <details>
+        <summary>Does TaxHarvest tell me what to do with my portfolio?</summary>
+        <p>No. TaxHarvest is an educational calculator. It computes federal income tax for tax year 2026, the 3.8% net investment income tax and an optional flat state rate. It does not model the alternative minimum tax, itemized deductions, credits, the qualified business income deduction, state-specific capital gain rules, or your own investment plan. Check the numbers against the forms or with a tax professional before you trade.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="method" class="wrap section method">
+    <div class="section-head">
+      <h2>How the model works</h2>
+      <p>The order of operations is the order on Schedule D. If this calculator disagrees with your software, the disagreement is almost always in one of the six steps below.</p>
+    </div>
+    <div class="method-grid">
+      <div>
+        <h3>The six steps</h3>
+        <ul class="facts">
+          <li><strong>Net by character.</strong> Short-term gains less short-term losses, long-term gains less long-term losses. §1222.</li>
+          <li><strong>Net the two characters against each other.</strong> A net short-term loss taken against long-term gain leaves a net capital gain taxed at long-term rates; a net long-term loss taken against short-term gain leaves ordinary income.</li>
+          <li><strong>Cap the deduction against ordinary income.</strong> The first $3,000 of a remaining net loss ($1,500 MFS) reduces ordinary income, short-term character first; the rest carries forward.</li>
+          <li><strong>Stack the ordinary tax.</strong> Ordinary taxable income, after the standard deduction, runs through the 2026 brackets.</li>
+          <li><strong>Stack the capital gain on top.</strong> The remaining long-term gain fills the 0% band, then 15%, then 20%, measured from the top of your ordinary taxable income. §1(h).</li>
+          <li><strong>Add the surtax and the state.</strong> 3.8% of the lesser of net investment income and MAGI over $200,000 / $250,000, then the state rate on federal taxable income.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>What it does not model</h3>
+        <ul class="facts">
+          <li>The alternative minimum tax, the qualified business income deduction, itemized deductions other than the standard deduction, and every credit.</li>
+          <li>State rules: a flat rate on federal taxable income, with gains treated as ordinary income. Real states differ on both.</li>
+          <li>The $3,000 annual limit is not applied to the 3.8% base: a net capital loss reduces other investment income there, not below zero.</li>
+          <li>Wash-sale mechanics are dated, not priced. A purchase inside the window disallows the loss and moves it into basis; the calculator warns and shows the dates rather than guessing how many shares were replaced.</li>
+          <li>Collectibles at 28%, section 1202 stock at 28%, unrecaptured section 1250 gain at 25%, and any gain taxed under the kiddie tax.</li>
+        </ul>
+        <h3>Sources</h3>
+        <p class="facts">
+          <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" rel="noopener nofollow">Rev. Proc. 2025-32</a> §4.01, §4.03, §4.14 ·
+          <a href="https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title26-section1211&amp;num=0&amp;edition=prelim" rel="noopener nofollow">26 U.S.C. §1211</a> ·
+          <a href="https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title26-section1222&amp;num=0&amp;edition=prelim" rel="noopener nofollow">§1222</a> ·
+          <a href="https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title26-section1091&amp;num=0&amp;edition=prelim" rel="noopener nofollow">§1091</a> ·
+          <a href="https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title26-section1411&amp;num=0&amp;edition=prelim" rel="noopener nofollow">§1411</a> ·
+          <a href="https://www.irs.gov/taxtopics/tc409" rel="noopener nofollow">IRS Topic 409, capital gains and losses</a> ·
+          <a href="https://www.irs.gov/instructions/i1040sd" rel="noopener nofollow">Schedule D instructions, wash sales</a>
+        </p>
+      </div>
+    </div>
+    <p class="updated">Figures checked 2026-12-16 against the sources above. TaxHarvest is an educational estimate, not tax, legal or investment advice, and it is not affiliated with the IRS.</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div>
+      <span class="brand small"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 6 C16 6 24.5 10.5 24.5 18 A8.5 8.5 0 0 1 7.5 18 C7.5 10.5 16 6 16 6 Z"/><path d="M16 12 L16 26"/></svg><span>TaxHarvest</span></span>
+      <p>The 2026 tax bill on both sides of the trade.</p>
+    </div>
+    <div class="footer-links">
+      <a href="https://looda0608-art.github.io/cliffmap/">Every 2026 tax cliff</a>
+      <a href="https://looda0608-art.github.io/scorpswitch/">LLC vs S-Corp</a>
+      <a href="https://looda0608-art.github.io/plancliff/">Health plan cost curve</a>
+      <a href="https://github.com/looda0608-art/tax-harvest" rel="noopener">Source</a>
+      <a href="mailto:looda0608@gmail.com">Corrections</a>
+    </div>
+  </div>
+  <p class="fine wrap">TaxHarvest stores nothing you enter. Estimates only — no filing, no advice, no custody of your money. Tax law in the United States changes: verify every figure against the current Revenue Procedure or a licensed professional before acting on it.</p>
+</footer>
+
+<script src="engine.js?v=20261216004149"></script>
+<script src="app.js?v=20261216004149"></script>
+</body>
+</html>

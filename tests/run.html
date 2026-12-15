@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TaxHarvest engine tests</title>
+<style>
+  body { font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: #060a09; color: #e9f2ee; margin: 0; padding: 28px; }
+  h1 { font: 600 16px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0 0 6px; }
+  #verdict { font-size: 22px; font-weight: 700; margin: 14px 0; }
+  .pass { color: #35d399; }
+  .fail { color: #ff7168; }
+  ul { padding-left: 20px; }
+  li { margin-bottom: 4px; color: #ff9a94; }
+  .groups { color: #8fa8a1; font-size: 12px; margin-bottom: 12px; }
+</style>
+</head>
+<body>
+<h1>TaxHarvest — 2026 engine test suite</h1>
+<p class="groups" id="groups">loading…</p>
+<div id="verdict">running…</div>
+<ul id="failures"></ul>
+<script src="../engine.js"></script>
+<script src="engine.test.js"></script>
+<script>
+(function () {
+  var res = window.__taxharvestTests;
+  var total = res.pass + res.fail;
+  var ok = res.fail === 0 && total > 0;
+  document.getElementById('verdict').className = ok ? 'pass' : 'fail';
+  document.getElementById('verdict').textContent =
+    (ok ? 'PASS ' : 'FAIL ') + res.pass + '/' + total + ' assertions';
+  document.getElementById('groups').textContent =
+    res.groups.length + ' groups: ' + res.groups.join(' · ');
+  var ul = document.getElementById('failures');
+  res.failures.forEach(function (f) {
+    var li = document.createElement('li');
+    li.textContent = f;
+    ul.appendChild(li);
+  });
+  document.title = (ok ? 'PASS ' : 'FAIL ') + res.pass + '/' + total + ' — TaxHarvest tests';
+})();
+</script>
+</body>
+</html>

@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /tests/
 
-Sitemap: https://looda0608-art.github.io/tax-harvest/sitemap.xml
+Sitemap: https://loodatools.com/tax-harvest/sitemap.xml

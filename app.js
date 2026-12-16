@@ -476,7 +476,7 @@
         ' (saved ' + money2(r.saving) + ')',
       'Used: short-term gain ' + money(r.offsetST) + ', long-term gain ' + money(r.offsetLT) +
         ', ordinary income ' + money(r.offsetOrdinary) + ', carried forward ' + money(r.carriedForward),
-      'Estimate only — not tax advice. https://looda0608-art.github.io/tax-harvest/'
+      'Estimate only — not tax advice. https://loodatools.com/tax-harvest/'
     ];
     return lines.join('\n');
   }

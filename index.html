@@ -614,6 +614,76 @@
     @media (max-width:560px){.kmc{padding:16px;margin:22px auto 8px}.kmc-t{font-size:14.2px}.kmc-act{width:100%}.kmc-btn{flex:1 1 auto;text-align:center}}
     </style>
     <!-- kmong-cta:end -->
+<!-- ideabox:start -->
+<aside class="idb" aria-label="Request a tool · Report a problem">
+  <div class="idb-in">
+    <span class="idb-tag">💡 Request a tool · Report a problem</span>
+    <p class="idb-t">Missing calculator, or something broken? One line is enough.</p>
+    <p class="idb-d">No sign-up, anonymous · new tools start from these notes<br><span class="idb-e" lang="ko">로그인 없이 익명 접수 · 이 제보에서 새 툴을 만듭니다</span></p>
+  </div>
+  <form class="idb-f" id="idb-f" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSceORWfimDyYdZ-wYnvrXuEbCirqGxrvCAp-XbxA3wHITAvHA/formResponse" target="idb-sink" accept-charset="UTF-8">
+    <input type="hidden" name="entry.1364720295" id="idb-pg" value="">
+    <div class="idb-row">
+      <label class="idb-sr" for="idb-q">The tool you need or what went wrong</label>
+      <input class="idb-i" id="idb-q" name="entry.913015915" type="text" maxlength="400" required autocomplete="off" enterkeyhint="send" placeholder="e.g. a loan interest calculator / results cut off on mobile">
+      <button class="idb-b" id="idb-btn" type="submit">Send</button>
+    </div>
+    <div class="idb-meta">
+      <span class="idb-ok" id="idb-ok" role="status" aria-live="polite"></span>
+      <a class="idb-lnk" href="https://docs.google.com/forms/d/e/1FAIpQLSceORWfimDyYdZ-wYnvrXuEbCirqGxrvCAp-XbxA3wHITAvHA/viewform" target="_blank" rel="noopener noreferrer">Open the form directly</a>
+    </div>
+  </form>
+  <iframe class="idb-sink" id="idb-sink" name="idb-sink" title="Request a tool · Report a problem" aria-hidden="true" tabindex="-1"></iframe>
+</aside>
+<style>
+.idb{max-width:1020px;margin:14px auto 10px;padding:18px 20px;box-sizing:border-box;display:flex;gap:14px 20px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:rgba(127,127,127,.08);border:1px dashed rgba(127,127,127,.5);border-radius:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;color:inherit;text-align:left;position:relative}
+.idb-in{flex:1 1 300px;min-width:0;text-align:left}
+.idb-tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.01em;color:#2b1d00;background:#f59e0b;border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.idb-t{margin:0 0 5px;font-size:15px;font-weight:700;line-height:1.45;color:inherit;text-align:left;letter-spacing:-.01em}
+.idb-d{margin:0;font-size:12.6px;line-height:1.6;color:inherit;opacity:.72;text-align:left}
+.idb-e{opacity:.85}
+.idb-f{flex:1 1 340px;min-width:0;margin:0}
+.idb-row{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
+.idb-i{flex:1 1 200px;min-width:0;font:inherit;font-size:13.5px;padding:11px 13px;border-radius:10px;border:1px solid rgba(127,127,127,.5);background:rgba(127,127,127,.12);color:inherit;line-height:1.3}
+.idb-i::placeholder{color:currentColor;opacity:.5}
+.idb-i:focus{outline:2px solid #f59e0b;outline-offset:1px}
+.idb-b{font:inherit;font-size:13.5px;font-weight:700;padding:11px 18px;border-radius:10px;border:0;background:#f59e0b;color:#231a00;cursor:pointer;white-space:nowrap;transition:opacity .15s}
+.idb-b:hover{opacity:.88}
+.idb-b:disabled{opacity:.6;cursor:default}
+.idb-meta{display:flex;gap:4px 12px;align-items:center;flex-wrap:wrap;margin-top:7px;font-size:11.8px;line-height:1.5;min-height:17px}
+.idb-ok{color:inherit;opacity:.85}
+.idb-done{color:#15803d;font-weight:700;opacity:1}
+.idb-err{color:#b91c1c;font-weight:700;opacity:1}
+.idb-lnk{color:inherit;opacity:.62;text-decoration:underline;text-underline-offset:2px}
+.idb-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.idb-sink{position:absolute;width:0;height:0;border:0;opacity:0;pointer-events:none;left:-9999px;top:0}
+@media (max-width:560px){.idb{padding:16px;margin:12px auto 8px}.idb-t{font-size:14.2px}.idb-i{flex:1 1 100%}.idb-b{flex:1 1 100%}}
+@media (prefers-color-scheme:dark){.idb-done{color:#4ade80}.idb-err{color:#fca5a5}}
+</style>
+<script>
+(function(){
+  var f=document.getElementById('idb-f');if(!f)return;
+  var q=document.getElementById('idb-q'),pg=document.getElementById('idb-pg'),
+      b=document.getElementById('idb-btn'),ok=document.getElementById('idb-ok'),
+      sk=document.getElementById('idb-sink');
+  var T={send:"Send",sending:"Sending…",done:"Got it — thank you!",empty:"Please write one line first."};
+  f.addEventListener('submit',function(e){
+    if(!q.value.trim()){e.preventDefault();ok.className='idb-ok idb-err';ok.textContent=T.empty;q.focus();return;}
+    pg.value=location.href;
+    b.disabled=true;b.textContent=T.sending;ok.className='idb-ok';ok.textContent='';
+    try{if(window.gtag)gtag('event','ideabox_submit',{page:location.pathname});}catch(_){}
+  });
+  if(sk)sk.addEventListener('load',function(){
+    if(!b.disabled)return;
+    b.disabled=false;b.textContent=T.send;
+    ok.className='idb-ok idb-done';ok.textContent=T.done;
+    try{f.reset();}catch(_){}
+    try{if(window.gtag)gtag('event','ideabox_done',{page:location.pathname});}catch(_){}
+  });
+})();
+</script>
+<!-- ideabox:end -->
+
 
 
 <footer class="footer">

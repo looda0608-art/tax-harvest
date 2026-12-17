@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>2026 Tax-Loss Harvesting Calculator — Wash-Sale &amp; Tax Savings</title>
+<title>Tax-Loss Harvesting Calculator 2026 — Wash-Sale & Savings</title>
 <meta name="description" content="2026 tax-loss harvesting calculator: net short- and long-term gains, see the tax bill before and after, the $3,000 limit, the 3.8% NIIT and your wash-sale safe date.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://loodatools.com/tax-harvest/">
@@ -132,6 +132,38 @@
   ]
 }
 </script>
+<style id="dens-css">
+.dens-answer{max-width:1080px;margin:18px auto 0;padding:14px 18px;border-left:4px solid #2563eb;border-radius:12px;background:rgba(37,99,235,.08);line-height:1.6;font-size:15.5px}
+.dens-answer p{margin:0 0 8px}
+.dens-answer p:last-child{margin-bottom:0}
+.dens-answer .dens-no{font-size:14.2px;opacity:.92}
+.dens-block{max-width:1080px;margin:26px auto 0;padding:20px 22px;box-sizing:border-box;border:1px solid rgba(127,127,127,.35);border-radius:16px;background:rgba(127,127,127,.06)}
+.dens-block h2{margin:0 0 10px;font-size:22px;line-height:1.3}
+.dens-block h3{margin:18px 0 6px;font-size:16.5px}
+.dens-block p,.dens-block li{font-size:14.8px;line-height:1.62}
+.dens-block ul{padding-left:20px;margin:6px 0 10px}
+.dens-block a{text-decoration:underline;text-underline-offset:2px}
+.dens-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 4px}
+.dens-tbl{width:100%;border-collapse:collapse;font-size:13.8px;line-height:1.45;min-width:560px}
+.dens-tbl th,.dens-tbl td{border:1px solid rgba(127,127,127,.35);padding:7px 9px;text-align:left;vertical-align:top}
+.dens-tbl thead th{background:rgba(127,127,127,.14);font-weight:700;white-space:nowrap}
+.dens-tbl tr:nth-child(even) td{background:rgba(127,127,127,.04)}
+.dens-note{font-size:12.6px;opacity:.72;margin:4px 0 0}
+.dens-src{font-size:13.6px;line-height:1.7;margin:10px 0 0}
+.dens-src a{text-decoration:underline;text-underline-offset:2px}
+.dens-assume{max-width:1080px;margin:26px auto 0;padding:16px 20px;box-sizing:border-box;border:1px dashed rgba(127,127,127,.55);border-radius:14px;background:rgba(127,127,127,.05);font-size:13.8px;line-height:1.6}
+.dens-assume h2{font-size:16px;margin:0 0 6px}
+.dens-assume ul{margin:4px 0 0;padding-left:20px}
+.dens-assume li{margin:0 0 3px}
+.dens-more{max-width:1080px;margin:26px auto 0;padding:0 0 4px;font-size:14.8px;line-height:1.7}
+.dens-more h2{font-size:18px;margin:0 0 6px}
+.dens-more a{text-decoration:underline;text-underline-offset:2px}
+.ad-slot{margin:26px auto;clear:both;text-align:center;max-width:1080px}
+.ad-slot[hidden]{display:none}
+.ad-slot:not([hidden]){min-height:280px}
+@media(max-width:600px){.ad-slot:not([hidden]){min-height:250px}}
+@media(max-width:560px){.dens-block{padding:16px 14px}.dens-answer{padding:12px 14px}}
+</style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
 <script>
@@ -140,6 +172,7 @@
   gtag('js', new Date());
   gtag('config', 'G-T49T0RE5WC');
 </script>
+
 </head>
 <body>
 <a class="skip" href="#inputs">Skip to the inputs</a>
@@ -182,6 +215,12 @@
       <span class="deadline" id="deadline"><b id="deadline-days">—</b> days left to realize a 2026 loss</span>
     </div>
   </section>
+
+<section class="dens-answer" aria-label="Short answer">
+  <p><strong>Short answer.</strong> Realize losses by <strong>December 31, 2026</strong>, then stay out of the same or a substantially identical security for <strong>31 days</strong> (the wash-sale window is 61 days &mdash; 30 before and 30 after the sale, IRC &sect;1091). A harvested loss nets against capital gains first &mdash; short-term losses against short-term gains at up to 37% + 3.8% NIIT, long-term against long-term at 15&ndash;20% + 3.8% &mdash; and only then up to <strong>$3,000</strong> ($1,500 MFS) against ordinary income, with no limit and no expiry on the carryforward. If the gain already sits in the 0% capital-gain band, harvesting saves $0.</p>
+  <p class="dens-no"><strong>Don&rsquo;t use this calculator if</strong> you need state rules, AMT or itemized deductions modeled (state is a flat-rate add-on here), or your only replacement fund is the identical one &mdash; &ldquo;substantially identical&rdquo; is a facts-and-circumstances test.</p>
+</section>
+<div class="ad-slot" data-ad-slot="top" hidden></div>
 
   <section id="calculator" class="wrap layout">
     <form id="inputs" class="panel controls" autocomplete="off">
@@ -323,7 +362,10 @@
     </div>
   </section>
 
-  <section id="wash-sale" class="wrap section">
+  <div class="ad-slot" data-ad-slot="result" hidden></div>
+
+
+<section id="wash-sale" class="wrap section">
     <div class="section-head">
       <h2>The 30-day wash-sale clock</h2>
       <p>
@@ -505,7 +547,35 @@
     </div>
   </section>
 
-  <section id="faq" class="wrap section">
+  <section class="dens-block" id="traps" aria-labelledby="trapsTitle">
+  <h2 id="trapsTitle">Two harvests that save nothing &mdash; or vanish</h2>
+  <h3>1 &middot; The IRA rebuy that destroys the loss</h3>
+  <p>You harvest a <strong>$4,000</strong> loss and buy the same fund in your Roth IRA 10 days later. The loss is
+  disallowed, and because the replacement shares sit in an IRA there is no basis to add: the <strong>$4,000 deduction is
+  gone for good</strong>, not deferred. Purchases by your spouse and option contracts count too.</p>
+  <h3>2 &middot; Harvesting a gain that was already tax-free</h3>
+  <p>Single filer, $30,000 ordinary income and a $10,000 long-term gain. Taxable income is $13,900 + $10,000 = $23,900,
+  under the $49,450 top of the 0% band for a single filer in 2026 &mdash; the gain costs nothing. Harvesting a $10,000
+  long-term loss saves <strong>$0</strong> and only resets basis and the holding period.</p>
+  <h3>Where a harvested loss goes, in order</h3>
+  <div class="dens-scroll">
+  <table class="dens-tbl">
+    <thead><tr><th>Bucket</th><th>What the loss cancels</th><th>Worth per $1</th><th>2026 limit</th></tr></thead>
+    <tbody>
+      <tr><td>1 &middot; Short-term gain</td><td>Gains on assets held one year or less (ordinary rates)</td><td>Up to 37% + 3.8% NIIT (+ state)</td><td>No limit</td></tr>
+      <tr><td>2 &middot; Long-term gain</td><td>Gains on assets held more than one year</td><td>15% or 20% + 3.8% NIIT</td><td>No limit</td></tr>
+      <tr><td>3 &middot; Ordinary income</td><td>Wages and other income, after gains are used up</td><td>Your marginal rate</td><td>$3,000 ($1,500 MFS) a year</td></tr>
+      <tr><td>4 &middot; Carryforward</td><td>Future-year gains and the same $3,000</td><td>Same character as the loss</td><td>No expiry (&sect;1212(b))</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="dens-note">Wash-sale window: 30 days before through 30 days after the sale, sale day included &mdash; 61 days total. A December 31, 2026 sale cannot be re-bought before January 31, 2027.</p>
+  <p>Harvesting before a Roth conversion? The loss lowers MAGI for the <a href="https://loodatools.com/roth-irmaa-optimizer/">IRMAA
+  cliff and Roth conversion calculator</a>. Check what the extra income costs in <a href="https://loodatools.com/cliffmap/">CliffMap</a>
+  and whether you are better off as an <a href="https://loodatools.com/scorpswitch/">LLC or S-Corp</a>.</p>
+</section>
+
+<section id="faq" class="wrap section">
     <div class="section-head">
       <h2>Tax-loss harvesting questions</h2>
       <p>The rules behind the numbers, in the order people ask them.</p>
@@ -586,6 +656,17 @@
     </div>
     <p class="updated">Figures checked 2026-12-16 against the sources above. TaxHarvest is an educational estimate, not tax, legal or investment advice, and it is not affiliated with the IRS.</p>
   </section>
+<div class="dens-assume">
+  <h2>Assumptions &amp; limitations</h2>
+  <ul>
+    <li><strong>Tax year:</strong> 2026 federal brackets, capital-gain bands and thresholds (Rev. Proc. 2025-32).</li>
+    <li><strong>Deduction:</strong> the standard deduction ($16,100 single / $32,200 joint) is assumed; itemized deductions and credits are not modeled.</li>
+    <li><strong>State tax:</strong> a flat rate you enter, applied to federal taxable income &mdash; real state rules differ. State income tax is not otherwise computed.</li>
+    <li>Not modeled: AMT, QBI, collectibles at 28%, QSBS &sect;1202, unrecaptured &sect;1250 gain and kiddie tax. Wash-sale mechanics are dated, not priced.</li>
+    <li>The $3,000 limit is not applied to the 3.8% NIIT base. Educational estimate, not tax or legal advice.</li>
+  </ul>
+</div>
+
 </main>
 
 <!-- ideabox:start -->

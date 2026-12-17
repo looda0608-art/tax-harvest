@@ -547,6 +547,92 @@
     </div>
   </section>
 
+<!-- ideabox:start -->
+<aside class="idb" aria-label="Request a tool · Report a problem">
+  <button class="idb-row" id="idb-row" type="button" aria-expanded="false" aria-controls="idb-p">
+    <span class="idb-q"><span class="idb-em" aria-hidden="true">💡</span><span class="idb-t">Missing a calculator, or a problem?</span></span>
+    <span class="idb-r"><span class="idb-rl">One-line note</span><span class="idb-ar" aria-hidden="true">→</span></span>
+  </button>
+  <div class="idb-p" id="idb-p" hidden>
+    <form class="idb-f" id="idb-f" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSceORWfimDyYdZ-wYnvrXuEbCirqGxrvCAp-XbxA3wHITAvHA/formResponse" target="idb-sink" accept-charset="UTF-8">
+      <input type="hidden" name="entry.1364720295" id="idb-pg" value="">
+      <label class="idb-sr" for="idb-q">The tool you need or what went wrong</label>
+      <input class="idb-i" id="idb-q" name="entry.913015915" type="text" maxlength="400" required autocomplete="off" enterkeyhint="send" placeholder="e.g. a Roth conversion calculator / results cut off on mobile">
+      <button class="idb-b" id="idb-btn" type="submit">Send</button>
+    </form>
+    <p class="idb-meta">
+      <span class="idb-ok" id="idb-ok" role="status" aria-live="polite"></span>
+      <span class="idb-d">No sign-in, anonymous</span>
+      <span class="idb-sep" aria-hidden="true">·</span>
+      <a class="idb-lnk" href="https://docs.google.com/forms/d/e/1FAIpQLSceORWfimDyYdZ-wYnvrXuEbCirqGxrvCAp-XbxA3wHITAvHA/viewform" target="_blank" rel="noopener noreferrer">Open the form directly</a>
+    </p>
+  </div>
+  <iframe class="idb-sink" id="idb-sink" name="idb-sink" title="Send a request" aria-hidden="true" tabindex="-1"></iframe>
+</aside>
+<style>
+.idb{display:block;width:100%;max-width:100%;margin:18px auto 10px;padding:0;border:0;background:transparent;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;color:inherit;text-align:left;position:relative
+;max-width:1080px;padding:0 16px}
+.idb-row{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;margin:0;padding:11px 14px;box-sizing:border-box;border:1px solid var(--line,rgba(127,127,127,.34));border-radius:12px;background:var(--panel,rgba(127,127,127,.05));color:inherit;font:inherit;font-size:12.8px;line-height:1.4;letter-spacing:-.01em;text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none}
+.idb-row:hover{border-color:var(--line2,rgba(127,127,127,.6))}
+.idb-row:focus-visible{outline:2px solid var(--blue,#5b93f7);outline-offset:2px}
+.idb-q{display:flex;align-items:center;gap:7px;min-width:0;font-size:12.8px;line-height:1.4}
+.idb-q,.idb-t,.idb-r,.idb-rl,.idb-ar,.idb-em{margin:0;padding:0;border:0;background:none}
+.idb-em{flex:0 0 auto;font-size:12.8px;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.idb-t{font-size:12.8px;line-height:1.4;font-weight:700}
+.idb-r{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;font-size:11.5px;line-height:1.4;font-weight:700;color:var(--muted,inherit);opacity:.8;white-space:nowrap}
+.idb-ar{display:inline-block;color:var(--mint,currentColor);transition:transform .18s ease}
+.idb-row[aria-expanded="true"] .idb-ar{transform:rotate(90deg)}
+.idb-p{margin-top:8px;padding:12px 13px 10px;box-sizing:border-box;border:1px solid var(--line,rgba(127,127,127,.34));border-radius:12px;background:var(--panel,rgba(127,127,127,.05));animation:idbIn .2s ease-out both}
+@keyframes idbIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.idb-f{display:flex;gap:7px;align-items:stretch;flex-wrap:wrap;margin:0}
+.idb-i{flex:1 1 200px;min-width:0;font:inherit;font-size:13px;padding:10px 12px;border-radius:10px;border:1px solid var(--line,rgba(127,127,127,.42));background:rgba(127,127,127,.1);color:inherit;line-height:1.3}
+.idb-i::placeholder{color:currentColor;opacity:.5}
+.idb-i:focus{outline:2px solid var(--blue,#5b93f7);outline-offset:1px}
+.idb-b{flex:0 0 auto;font:inherit;font-size:12.5px;font-weight:800;padding:10px 16px;border-radius:10px;border:1px solid var(--mint,rgba(127,127,127,.42));background:rgba(46,230,168,.12);color:var(--mint,inherit);cursor:pointer;white-space:nowrap;transition:opacity .15s}
+.idb-b:hover{opacity:.88}
+.idb-b:disabled{opacity:.6;cursor:default}
+.idb-meta{display:flex;gap:3px 7px;align-items:center;flex-wrap:wrap;margin:7px 0 0;font-size:11.5px;line-height:1.5;min-height:17px}
+.idb-d{color:var(--muted,inherit);opacity:.8}
+.idb-sep{color:var(--muted,inherit);opacity:.5}
+.idb-ok{color:inherit;opacity:.9}
+.idb-done{color:#15803d;font-weight:700;opacity:1}
+.idb-err{color:#b91c1c;font-weight:700;opacity:1}
+.idb-lnk{color:var(--muted,inherit);opacity:.85;text-decoration:underline;text-underline-offset:2px}
+.idb-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.idb-sink{position:absolute;width:0;height:0;border:0;opacity:0;pointer-events:none;left:-9999px;top:0}
+@media (max-width:560px){.idb-row{padding:10px 12px}.idb-r{font-size:11px}.idb-i{padding:9px 10px}.idb-b{padding:9px 12px}}
+@media (prefers-reduced-motion:reduce){.idb-p{animation:none}.idb-ar{transition:none}}
+@media (prefers-color-scheme:dark){.idb-done{color:#4ade80}.idb-err{color:#fca5a5}}
+</style>
+<script>
+(function(){
+  var row=document.getElementById('idb-row'),panel=document.getElementById('idb-p'),
+      f=document.getElementById('idb-f'),q=document.getElementById('idb-q'),
+      pg=document.getElementById('idb-pg'),b=document.getElementById('idb-btn'),
+      ok=document.getElementById('idb-ok'),sk=document.getElementById('idb-sink');
+  if(!row||!panel||!f||!q)return;
+  var T={send:"Send",sending:"Sending…",done:"Got it — thank you!",empty:"Please write one line first."};
+  function setOpen(v){
+    row.setAttribute('aria-expanded',String(v));panel.hidden=!v;
+    if(v){try{q.focus({preventScroll:false});}catch(_){q.focus();}}
+  }
+  row.addEventListener('click',function(){setOpen(row.getAttribute('aria-expanded')!=='true');});
+  f.addEventListener('submit',function(e){
+    if(!q.value.trim()){e.preventDefault();ok.className='idb-ok idb-err';ok.textContent=T.empty;q.focus();return;}
+    pg.value=location.href;
+    b.disabled=true;b.textContent=T.sending;ok.className='idb-ok';ok.textContent='';
+    try{if(window.gtag)gtag('event','ideabox_submit',{page:location.pathname});}catch(_){}
+  });
+  if(sk)sk.addEventListener('load',function(){
+    if(!b.disabled)return;
+    b.disabled=false;b.textContent=T.send;
+    ok.className='idb-ok idb-done';ok.textContent=T.done;
+    try{f.reset();}catch(_){}
+    try{if(window.gtag)gtag('event','ideabox_done',{page:location.pathname});}catch(_){}
+  });
+})();
+</script>
+<!-- ideabox:end -->
   <section class="dens-block" id="traps" aria-labelledby="trapsTitle">
   <h2 id="trapsTitle">Two harvests that save nothing &mdash; or vanish</h2>
   <h3>1 &middot; The IRA rebuy that destroys the loss</h3>
@@ -669,75 +755,6 @@
 
 </main>
 
-<!-- ideabox:start -->
-<aside class="idb" aria-label="Request a tool · Report a problem">
-  <div class="idb-in">
-    <span class="idb-tag">💡 Request a tool · Report a problem</span>
-    <p class="idb-t">Missing calculator, or something broken? One line is enough.</p>
-    <p class="idb-d">No sign-up, anonymous · new tools start from these notes<br><span class="idb-e">Korean is fine too.</span></p>
-  </div>
-  <form class="idb-f" id="idb-f" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSceORWfimDyYdZ-wYnvrXuEbCirqGxrvCAp-XbxA3wHITAvHA/formResponse" target="idb-sink" accept-charset="UTF-8">
-    <input type="hidden" name="entry.1364720295" id="idb-pg" value="">
-    <div class="idb-row">
-      <label class="idb-sr" for="idb-q">The tool you need or what went wrong</label>
-      <input class="idb-i" id="idb-q" name="entry.913015915" type="text" maxlength="400" required autocomplete="off" enterkeyhint="send" placeholder="e.g. a loan interest calculator / results cut off on mobile">
-      <button class="idb-b" id="idb-btn" type="submit">Send</button>
-    </div>
-    <div class="idb-meta">
-      <span class="idb-ok" id="idb-ok" role="status" aria-live="polite"></span>
-      <a class="idb-lnk" href="https://docs.google.com/forms/d/e/1FAIpQLSceORWfimDyYdZ-wYnvrXuEbCirqGxrvCAp-XbxA3wHITAvHA/viewform" target="_blank" rel="noopener noreferrer">Open the form directly</a>
-    </div>
-  </form>
-  <iframe class="idb-sink" id="idb-sink" name="idb-sink" title="Request a tool · Report a problem" aria-hidden="true" tabindex="-1"></iframe>
-</aside>
-<style>
-.idb{max-width:1020px;margin:14px auto 10px;padding:18px 20px;box-sizing:border-box;display:flex;gap:14px 20px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:rgba(127,127,127,.08);border:1px dashed rgba(127,127,127,.5);border-radius:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;color:inherit;text-align:left;position:relative}
-.idb-in{flex:1 1 300px;min-width:0;text-align:left}
-.idb-tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.01em;color:#2b1d00;background:#f59e0b;border-radius:999px;padding:3px 10px;margin-bottom:8px}
-.idb-t{margin:0 0 5px;font-size:15px;font-weight:700;line-height:1.45;color:inherit;text-align:left;letter-spacing:-.01em}
-.idb-d{margin:0;font-size:12.6px;line-height:1.6;color:inherit;opacity:.72;text-align:left}
-.idb-e{opacity:.85}
-.idb-f{flex:1 1 340px;min-width:0;margin:0}
-.idb-row{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
-.idb-i{flex:1 1 200px;min-width:0;font:inherit;font-size:13.5px;padding:11px 13px;border-radius:10px;border:1px solid rgba(127,127,127,.5);background:rgba(127,127,127,.12);color:inherit;line-height:1.3}
-.idb-i::placeholder{color:currentColor;opacity:.5}
-.idb-i:focus{outline:2px solid #f59e0b;outline-offset:1px}
-.idb-b{font:inherit;font-size:13.5px;font-weight:700;padding:11px 18px;border-radius:10px;border:0;background:#f59e0b;color:#231a00;cursor:pointer;white-space:nowrap;transition:opacity .15s}
-.idb-b:hover{opacity:.88}
-.idb-b:disabled{opacity:.6;cursor:default}
-.idb-meta{display:flex;gap:4px 12px;align-items:center;flex-wrap:wrap;margin-top:7px;font-size:11.8px;line-height:1.5;min-height:17px}
-.idb-ok{color:inherit;opacity:.85}
-.idb-done{color:#15803d;font-weight:700;opacity:1}
-.idb-err{color:#b91c1c;font-weight:700;opacity:1}
-.idb-lnk{color:inherit;opacity:.62;text-decoration:underline;text-underline-offset:2px}
-.idb-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.idb-sink{position:absolute;width:0;height:0;border:0;opacity:0;pointer-events:none;left:-9999px;top:0}
-@media (max-width:560px){.idb{padding:16px;margin:12px auto 8px}.idb-t{font-size:14.2px}.idb-i{flex:1 1 100%}.idb-b{flex:1 1 100%}}
-@media (prefers-color-scheme:dark){.idb-done{color:#4ade80}.idb-err{color:#fca5a5}}
-</style>
-<script>
-(function(){
-  var f=document.getElementById('idb-f');if(!f)return;
-  var q=document.getElementById('idb-q'),pg=document.getElementById('idb-pg'),
-      b=document.getElementById('idb-btn'),ok=document.getElementById('idb-ok'),
-      sk=document.getElementById('idb-sink');
-  var T={send:"Send",sending:"Sending…",done:"Got it — thank you!",empty:"Please write one line first."};
-  f.addEventListener('submit',function(e){
-    if(!q.value.trim()){e.preventDefault();ok.className='idb-ok idb-err';ok.textContent=T.empty;q.focus();return;}
-    pg.value=location.href;
-    b.disabled=true;b.textContent=T.sending;ok.className='idb-ok';ok.textContent='';
-    try{if(window.gtag)gtag('event','ideabox_submit',{page:location.pathname});}catch(_){}
-  });
-  if(sk)sk.addEventListener('load',function(){
-    if(!b.disabled)return;
-    b.disabled=false;b.textContent=T.send;
-    ok.className='idb-ok idb-done';ok.textContent=T.done;
-    try{f.reset();}catch(_){}
-    try{if(window.gtag)gtag('event','ideabox_done',{page:location.pathname});}catch(_){}
-  });
-})();
-</script>
-<!-- ideabox:end -->
 <!-- eat:start -->
 <aside class="eat" aria-label="About this tool">
   <p class="eat-row"><span class="eat-tag">About this tool</span><span><b>Publisher</b> <a href="/about.html">LoodaTools</a></span><span><b>Last reviewed</b> <time datetime="2026-12-17">2026-12-17</time></span><span><b>Sources</b> IRS · CMS · US DOL public materials</span></p>
